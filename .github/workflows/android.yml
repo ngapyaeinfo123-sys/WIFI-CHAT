@@ -33,9 +33,9 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-  run: |
-    mkdir project
-    unzip -q "WIFI_CHAT_Hotspot_CloudBuild (1).zip" -d project
+        run: |
+          mkdir project
+          unzip -q "WIFI_CHAT_Hotspot_CloudBuild (1).zip" -d project
 
       - name: Build APK
         run: gradle -p project --no-daemon :app:assembleDebug
@@ -46,4 +46,3 @@ jobs:
           name: WIFI-CHAT-APK
           path: project/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
